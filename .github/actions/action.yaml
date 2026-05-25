@@ -1,0 +1,19 @@
+name: "Java Build Actions"
+description: "Compile and run Java program"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up JDK
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+
+    - name: Compile Java File
+      run: javac Main.java
+      shell: bash
+
+    - name: Run Java File
+      run: java Main
+      shell: bash
